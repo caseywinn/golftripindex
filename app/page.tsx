@@ -24,7 +24,7 @@ export const metadata: Metadata = {
  * To revert: set this to false. The Trip of the Week card below is untouched and
  * comes straight back — it is only gated on this flag, nothing else was moved.
  */
-const FEATURE_ANNOUNCEMENT = true;
+const FEATURE_ANNOUNCEMENT = false;
 
 const EVENT_PATH = "/events/father-son-invitational";
 
