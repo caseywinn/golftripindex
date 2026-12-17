@@ -20,6 +20,7 @@ export type GolfTrip = {
   sampleItinerary?: string;
   sampleItineraryNotes?: string;
   foodAndLodgingOverview?: string;
+  seoTitle?: string;
   seoDescription?: string;
   dataDump?: string;
 
@@ -166,6 +167,8 @@ export type Article = {
   slug: string;
   name: string;
   teaser?: string | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
   fullText?: string | null;
   author?: string | null;
   publishedOn?: string | null; // keep as string; format in UI

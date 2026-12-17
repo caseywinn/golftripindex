@@ -31,6 +31,14 @@ export default function EmailSignup({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
+      if (res.ok) {
+        // GA4 key event candidate: mark generate_lead as a key event in Admin.
+        (window as any).gtag?.("event", "generate_lead", {
+          form_location: heading,
+          form_variant: variant,
+          page_path: window.location.pathname,
+        });
+      }
       setStatus(res.ok ? "success" : "error");
     } catch {
       setStatus("error");

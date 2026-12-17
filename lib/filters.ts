@@ -71,8 +71,8 @@ export function getFilterMeta(
       const def = REGIONS.find((r) => r.slug === filterValue);
       if (!def) return null;
       return {
-        title: `Best Golf Trips in the ${def.label}`,
-        description: `The best golf trips in the ${def.label}, ranked and reviewed by overall experience, courses, lodging, and vibe.`,
+        title: `Best ${def.label} Golf Trips 2027: Ranked, With Costs`,
+        description: `The best golf trips in the ${def.label}, ranked by golf, lodging, food and vibe — with per-person costs, best months, and booking lead times.`,
         heading: `Golf Trips — ${def.label}`,
       };
     }

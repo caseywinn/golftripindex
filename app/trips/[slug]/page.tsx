@@ -77,7 +77,7 @@ export async function generateMetadata({
     trip.seoDescription ||
     `GolfTripIndex rates the full ${trip.name} golf trip — courses, lodging, food, and cost. Find out if it's worth your group's next trip.`;
   const url = `${SITE_URL}/trips/${slug}`;
-  const title = tripReviewTitle(trip.name, trip.overallRating);
+  const title = trip.seoTitle || tripReviewTitle(trip.name, trip.overallRating);
 
   return {
     // absolute: skip the root layout's "%s | Golf Trip Index" template
