@@ -159,6 +159,7 @@ function mapTrip(r: Airtable.Record<Airtable.FieldSet>): GolfTrip {
     thumbnailImageUrl: asString(f["Thumbnail Image URL"]),
     heroImageUrl: asString(f["Hero Image URL"]),
 
+    seoTitle: asString(f["SEO Title"]),
     seoDescription: asString(f["SEO Description"]),
     dataDump: asString(f["Data Dump"]),
   };
@@ -685,6 +686,8 @@ function mapArticles(r: Airtable.Record<Airtable.FieldSet>) {
     slug: asString(f["Slug"]),
     name,
     teaser: asString(f["Teaser"]),
+    seoTitle: asString(f["SEO Title"]),
+    seoDescription: asString(f["SEO Description"]),
     fullText: asString(f["Full Text"]),
     heroImageUrl: asString(f["HeroImageURL"]),
     imageUrl1: asString(f["ImageURL1"]),

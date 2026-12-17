@@ -12,8 +12,11 @@ export const SITE_NAME = "Golf Trip Index";
  * ~60-character display limit. The rating is the differentiator instead.
  */
 export function tripReviewTitle(name: string, overallRating?: number): string {
-  const base = `${name} Golf Trip Review`;
-  if (!overallRating || overallRating <= 0) return base;
+  // Searchers query fees/cost/best time, not "review" (Dec 2026 GSC: destination
+  // pages at pos ~9-12 earning 0.3-0.8% CTR). Lead with that intent; keep the
+  // score only when it is a selling point, not a warning.
+  const base = `${name} Golf Trip: Cost, Best Time & Review`;
+  if (!overallRating || overallRating < 8.5) return base;
   return `${base} (${overallRating.toFixed(1)}/10)`;
 }
 

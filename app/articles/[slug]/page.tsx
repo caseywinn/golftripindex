@@ -72,6 +72,8 @@ async function getPublishedArticleBySlug(slug: string): Promise<Article | null> 
     name: String(f["Name"] ?? ""),
     slug: String(f["Slug"] ?? ""),
     teaser: f["Teaser"] ? String(f["Teaser"]) : null,
+    seoTitle: f["SEO Title"] ? String(f["SEO Title"]) : null,
+    seoDescription: f["SEO Description"] ? String(f["SEO Description"]) : null,
     fullText: f["Full Text"] ? String(f["Full Text"]) : null,
     author: f["Author"] ? String(f["Author"]) : null,
     publishedOn: f["Published On"] ? String(f["Published On"]) : null,
@@ -95,11 +97,12 @@ export async function generateMetadata({
   if (!article) return {};
 
   const url = `${SITE_URL}/articles/${slug}`;
-  const description = article.teaser ?? undefined;
+  const description = article.seoDescription ?? article.teaser ?? undefined;
+  const seoTitle = article.seoTitle ?? article.name;
   const heroImage = `/images/articles/${article.slug}.jpg`;
 
   return {
-    title: article.name,
+    title: seoTitle,
     description,
     alternates: { canonical: url },
     openGraph: {

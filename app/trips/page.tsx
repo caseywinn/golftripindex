@@ -8,8 +8,8 @@ import { SITE_URL } from "../../lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Best Golf Trips USA 2026: Complete Rankings and Destination Guide",
-  description: "Independent rankings of America's best golf trips, rated on course quality, lodging, food, cost, and vibe. Destination guides for every region and budget.",
+  title: "Best Golf Trips USA 2027: Complete Rankings, Costs & Guide",
+  description: "Independent rankings of America's best golf trips for 2027, rated on course quality, lodging, food, cost, and vibe — with per-person trip costs and best months for every destination.",
   alternates: { canonical: `${SITE_URL}/trips` },
 };
 
@@ -35,7 +35,7 @@ export default async function TripsPage() {
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "2026 Golf Trip Rankings",
+    name: "2027 Golf Trip Rankings",
     description: "Independent rankings of America's best golf trips, rated on courses, lodging, food, cost, and vibe.",
     url: `${SITE_URL}/trips`,
     itemListElement: trips
