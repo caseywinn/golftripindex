@@ -40,7 +40,12 @@ function getAirtableUrlField(f: any, key: string): string | null {
   }
 
   // If it's a plain URL field
-  if (typeof v === "string" && v.trim()) return v.trim();
+  if (typeof v === "string" && v.trim()) {
+    const url = v.trim();
+    // Same-domain absolute URLs break next/image (not in remotePatterns);
+    // normalize to a relative path.
+    return url.replace(/^https:\/\/(www\.)?golftripindex\.com/, "");
+  }
 
   return null;
 }
