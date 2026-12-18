@@ -6,6 +6,7 @@ import TripsWithFilters from "../../components/TripsWithFilters";
 import { REGIONS } from "../../lib/filters";
 import { SITE_URL } from "../../lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import EmailSignup from "@/components/EmailSignup";
 
 export const metadata: Metadata = {
   title: "Best Golf Trips USA 2027: Complete Rankings, Costs & Guide",
@@ -238,6 +239,16 @@ export default async function TripsPage() {
               see the <Link href="/articles/how-to-plan-a-golf-trip">golf trip planning guide</Link>.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.listWrap}>
+        <div className={styles.listInner}>
+          <EmailSignup
+            heading="Get the 2027 rankings + booking deadlines."
+            subtext="The full rankings and the dates that matter — Bandon's 2028 drawing closes Jan 3, 2027."
+            buttonText="Send it"
+          />
         </div>
       </section>
 

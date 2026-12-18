@@ -681,7 +681,7 @@ export default async function TripDetailsPage({
 
       <EmailSignup
         heading="Know before you book."
-        subtext="Rankings and new trips, straight to you."
+        subtext="2027 rankings, costs and booking deadlines — including the ones that close in January."
         buttonText="Sign up"
         extraBottomPadding={64}
       />

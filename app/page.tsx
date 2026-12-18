@@ -267,8 +267,8 @@ export default async function HomePage() {
       </section>
 
       <EmailSignup
-        heading="Get the next ranking first."
-        subtext="New trips, journeys, and stories from GTI, straight to your inbox."
+        heading="Get the 2027 rankings + booking deadlines."
+        subtext="The full destination rankings and the dates that actually matter (Bandon closes Jan 3), straight to your inbox."
         buttonText="Sign up"
       />
     </>
