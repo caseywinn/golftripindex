@@ -142,6 +142,13 @@ export default async function TripDetailsPage({
   ]);
   if (!trip) return notFound();
 
+  const regionSlug = trip.region
+    ? trip.region.trim().toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")
+    : null;
+  const relatedTrips = allTrips
+    .filter((t) => t.slug !== slug && trip.region && t.region === trip.region)
+    .sort((a, b) => (a.currentRanking ?? 999) - (b.currentRanking ?? 999))
+    .slice(0, 6);
   const otherTrips = allTrips
     .filter((t) => t.slug !== slug)
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -679,6 +686,35 @@ export default async function TripDetailsPage({
         </div>{/* end bodyLayout */}
       </div>{/* end body */}
 
+      {relatedTrips.length > 0 && (
+        <section style={{ maxWidth: 860, margin: "0 auto", padding: "8px 20px 40px" }}>
+          <h2 style={{ fontSize: 20, fontWeight: 700, color: "#0b0f1a", marginBottom: 14 }}>
+            More {trip.region} golf trips
+          </h2>
+          <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 10 }}>
+            {relatedTrips.map((t) => (
+              <li key={t.slug}>
+                <a href={`/trips/${t.slug}`} style={{ color: "#0b0f1a", fontWeight: 600, fontSize: 15 }}>
+                  {t.name} golf trip
+                </a>
+                <span style={{ color: "#6b7280", fontSize: 14 }}> — {t.overallRating?.toFixed(1)}/10, {"$".repeat(t.costTier)}</span>
+              </li>
+            ))}
+            {regionSlug && (
+              <li>
+                <a href={`/trips/region/${regionSlug}`} style={{ color: "#0b0f1a", fontWeight: 600, fontSize: 15 }}>
+                  Best {trip.region} golf trips, ranked
+                </a>
+              </li>
+            )}
+            <li>
+              <a href="/trips" style={{ color: "#0b0f1a", fontWeight: 600, fontSize: 15 }}>
+                The complete 2027 golf trip rankings
+              </a>
+            </li>
+          </ul>
+        </section>
+      )}
       <EmailSignup
         heading="Know before you book."
         subtext="2027 rankings, costs and booking deadlines — including the ones that close in January."
