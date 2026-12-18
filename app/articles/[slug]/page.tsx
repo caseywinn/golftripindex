@@ -62,7 +62,7 @@ async function getPublishedArticleBySlug(slug: string): Promise<Article | null> 
 
   // NEW: collect Image N URL fields into a map
   const imageUrls: Record<number, string> = {};
-  for (let n = 1; n <= 20; n++) {
+  for (let n = 0; n <= 20; n++) {
     const url = getAirtableUrlField(f, `Image ${n}`);
     if (url) imageUrls[n] = url;
   }
@@ -100,7 +100,7 @@ export async function generateMetadata({
   const url = `${SITE_URL}/articles/${slug}`;
   const description = article.seoDescription ?? article.teaser ?? undefined;
   const seoTitle = article.seoTitle ?? article.name;
-  const heroImage = `/images/articles/${article.slug}.jpg`;
+  const heroImage = article.imageUrls?.[0] ?? `/images/articles/${article.slug}.jpg`;
 
   return {
     title: seoTitle,
@@ -140,7 +140,7 @@ export default async function ArticlePage({
   const published = formatPublishedDate(article.publishedOn);
   const blocks = parseFullText(article.fullText ?? "");
 
-  const heroSrc = `/images/articles/${article.slug}.jpg`;
+  const heroSrc = article.imageUrls?.[0] ?? `/images/articles/${article.slug}.jpg`;
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
