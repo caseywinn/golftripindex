@@ -689,7 +689,9 @@ function mapArticles(r: Airtable.Record<Airtable.FieldSet>) {
     seoTitle: asString(f["SEO Title"]),
     seoDescription: asString(f["SEO Description"]),
     fullText: asString(f["Full Text"]),
-    heroImageUrl: asString(f["HeroImageURL"]),
+    heroImageUrl:
+      asString(f["Image 0"])?.replace(/^https:\/\/(www\.)?golftripindex\.com/, "") ??
+      asString(f["HeroImageURL"]),
     imageUrl1: asString(f["ImageURL1"]),
     imageUrl2: asString(f["ImageURL2"]),
     imageUrl3: asString(f["ImageURL3"]),
