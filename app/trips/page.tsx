@@ -21,13 +21,14 @@ export default async function TripsPage() {
   const trips = rawTrips.map(({ id, slug, name, secondaryName, currentRanking, previousRanking,
     durationMinDays, durationMaxDays, driving, stayType, leadTime, costTier, overview,
     golfRating, lodgingRating, foodRating, vibeRating, overallRating,
-    region, state, seasons, top100Count, firstCourse }) => ({
+    region, state, seasons, peakMonths, top100Count, firstCourse }) => ({
     id, slug, name, secondaryName, currentRanking, previousRanking,
     durationMinDays, durationMaxDays, driving, stayType, leadTime, costTier, overview,
     golfRating, lodgingRating, foodRating, vibeRating, overallRating,
     region: region ?? undefined,
     state: state ?? undefined,
     seasons: seasons ?? undefined,
+    peakMonths: peakMonths ?? undefined,
     top100Count,
     firstCourse: firstCourse ? { slug: firstCourse.slug } : undefined,
   }));
@@ -50,6 +51,42 @@ export default async function TripsPage() {
       })),
   };
 
+  const ranked = trips
+    .filter((t) => t.currentRanking != null)
+    .sort((a, b) => (a.currentRanking ?? 999) - (b.currentRanking ?? 999));
+  const topNames = ranked.slice(0, 5).map((t) => t.name).join(", ");
+  const faqs = [
+    {
+      q: "What is the best golf trip in the USA?",
+      a: `${ranked[0]?.name ?? "Bandon Dunes"} is Golf Trip Index's #1-ranked golf trip for 2027 (${ranked[0]?.overallRating?.toFixed(2) ?? "9.72"}/10), followed by ${ranked[1]?.name ?? "Sand Valley"} and ${ranked[2]?.name ?? "the Pinehurst area"}. The right pick still depends on budget and booking window — the full ranking above scores every destination on golf, lodging, food and vibe.`,
+    },
+    {
+      q: "What are the best golf trip destinations for 2027?",
+      a: `GTI's top five for 2027: ${topNames}. For value, look further down the table — several top-25 trips cost roughly half the bucket-list resorts.`,
+    },
+    {
+      q: "How much does a golf trip cost per person?",
+      a: "Budget roughly $700–$1,100 per person for value destinations, $1,200–$1,800 mid-tier, $2,000–$3,000 premium, and $3,000+ for bucket-list trips — 3–4 days, excluding flights. Cost tiers in the ranking table map to those bands.",
+    },
+    {
+      q: "How far in advance should you book a golf trip?",
+      a: "It depends on the destination: prime Bandon Dunes dates book 18–24 months out and Sand Valley summer lodging a year or more, while most destinations open tee times 60–90 days ahead. At resort destinations, book lodging before tee times — rooms are usually the bottleneck.",
+    },
+    {
+      q: "When is the best time of year for a golf trip?",
+      a: "Shoulder season — typically 4–6 weeks either side of peak — is cheaper with similar conditions at most destinations. October is the single best month for much of the country.",
+    },
+  ];
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   const content =
     trips.length > 0 ? (
       <TripsWithFilters trips={trips} pageSize={20} />
@@ -62,12 +99,13 @@ export default async function TripsPage() {
   return (
     <main className={styles.page}>
       <JsonLd data={itemListSchema} />
+      <JsonLd data={faqSchema} />
       <section className={styles.banner}>
         <div className={styles.bannerMedia} aria-hidden="true" />
         <div className={styles.bannerPanel}>
-          <h1 className={styles.bannerTitle}>2026 Golf Trip Rankings</h1>
+          <h1 className={styles.bannerTitle}>Best Golf Trips in the USA: The 2027 Rankings</h1>
           <div className={styles.bannerSub}>
-            A ranking of the best golf trips in America, offering an informed, independent view that evaluates the full experience, from the quality of the golf to how well a trip actually comes together.
+            {ranked[0]?.name} is the best golf trip in America for 2027, followed by {ranked[1]?.name} and {ranked[2]?.name} — but the right trip depends on budget and booking window. GTI ranks {ranked.length} destinations by golf, lodging, food and vibe, with realistic costs for each. Updated December 2026 for the 2027 season.
           </div>
           <div className={styles.segment}>
             <Link
@@ -87,6 +125,54 @@ export default async function TripsPage() {
         <div className={styles.listInner}>{content}</div>
       </section>
 
+      <section className={styles.listWrap}>
+        <div className={styles.listInner}>
+          <h2 className={styles.editorialHeading}>2027 Rankings at a Glance</h2>
+          <div style={{ overflowX: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+              <thead>
+                <tr style={{ textAlign: "left", borderBottom: "2px solid #0b0f1a" }}>
+                  <th style={{ padding: "8px 10px" }}>Rank</th>
+                  <th style={{ padding: "8px 10px" }}>Destination</th>
+                  <th style={{ padding: "8px 10px" }}>Overall</th>
+                  <th style={{ padding: "8px 10px" }}>Cost tier</th>
+                  <th style={{ padding: "8px 10px" }}>Best months</th>
+                  <th style={{ padding: "8px 10px" }}>Days</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ranked.map((t) => (
+                  <tr key={t.slug} style={{ borderBottom: "1px solid #e5e7eb" }}>
+                    <td style={{ padding: "8px 10px" }}>{t.currentRanking}</td>
+                    <td style={{ padding: "8px 10px" }}>
+                      <Link href={`/trips/${t.slug}`} style={{ color: "#0b0f1a", fontWeight: 600 }}>{t.name}</Link>
+                    </td>
+                    <td style={{ padding: "8px 10px" }}>{t.overallRating?.toFixed(2)}</td>
+                    <td style={{ padding: "8px 10px" }}>{"$".repeat(t.costTier)}</td>
+                    <td style={{ padding: "8px 10px" }}>{t.peakMonths?.join(", ") ?? "—"}</td>
+                    <td style={{ padding: "8px 10px" }}>{t.durationMinDays}–{t.durationMaxDays}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p style={{ fontSize: 13, color: "#6b7280", marginTop: 12 }}>
+            Cost tier = realistic all-in estimate per person for 3–4 days, excluding flights. Planning by occasion instead? See{" "}
+            <Link href="/articles/bachelor-party-golf-trips">bachelor party golf trips</Link>,{" "}
+            <Link href="/articles/spouse-friendly-trip">golf resorts for couples</Link>,{" "}
+            <Link href="/articles/budget-golf-trips-usa">budget golf trips</Link> and{" "}
+            <Link href="/articles/golf-trips-under-1000">golf trips under $1,000</Link>.
+          </p>
+          <h2 className={styles.editorialHeading} style={{ marginTop: 48 }}>Golf Trip Rankings: FAQs</h2>
+          {faqs.map((f) => (
+            <div key={f.q} style={{ marginBottom: 20, maxWidth: 760 }}>
+              <h3 style={{ fontSize: 16, fontWeight: 700, color: "#0b0f1a", marginBottom: 6 }}>{f.q}</h3>
+              <p style={{ fontSize: 15, color: "#374151", lineHeight: 1.7 }}>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className={styles.editorial}>
         <div className={styles.editorialInner}>
           <h2 className={styles.editorialHeading}>About These Rankings</h2>
@@ -99,7 +185,7 @@ export default async function TripsPage() {
               is a Marriott Courtyard and dinner is a gas station.
             </p>
             <p>
-              Each destination is scored across five categories. Golf quality carries the most
+              Each destination is scored across four categories — golf, lodging, food and vibe — with cost shown separately as a tier, so a great-value trip is not punished for being cheap. Golf quality carries the most
               weight, but the rating reflects the full trip. Bandon Dunes sits at the top because
               the courses are exceptional AND because the on-property experience matches them.
               RTJ Trail scores well on value because the course quality dramatically exceeds what

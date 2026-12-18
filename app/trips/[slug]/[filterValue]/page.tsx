@@ -108,6 +108,20 @@ export default async function TripFilterPage({
               <h2 style={{ fontSize: 15, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: "#6b7280", marginBottom: 16 }}>
                 {filtered.length} Ranked {regionDef ? `${regionDef.label} ` : ""}Golf Trips
               </h2>
+              {regionDef && (
+                <p style={{ fontSize: 15, color: "#374151", lineHeight: 1.7, maxWidth: 760, marginBottom: 24 }}>
+                  The best {regionDef.label} golf trips, ranked:{" "}
+                  {filtered.slice(0, 8).map((t, i) => (
+                    <span key={t.slug}>
+                      {i > 0 ? ", " : ""}
+                      <Link href={`/trips/${t.slug}`} style={{ color: "#0b0f1a", fontWeight: 600 }}>{t.name}</Link>
+                      {` (${t.overallRating?.toFixed(1)}/10, ${"$".repeat(t.costTier)})`}
+                    </span>
+                  ))}
+                  . Full scores, costs and best months for all {filtered.length} trips below — or see{" "}
+                  <Link href="/trips" style={{ color: "#0b0f1a", fontWeight: 600 }}>the complete 2027 golf trip rankings</Link>.
+                </p>
+              )}
               <TripsListClient
                 trips={filtered}
                 pageSize={Math.max(20, filtered.length)}
