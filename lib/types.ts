@@ -173,6 +173,7 @@ export type Article = {
   author?: string | null;
   publishedOn?: string | null; // keep as string; format in UI
   status?: string | null;
+  category?: string | null;
 
   imageUrls?: Record<number, string>;
 };

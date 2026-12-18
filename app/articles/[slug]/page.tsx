@@ -78,6 +78,7 @@ async function getPublishedArticleBySlug(slug: string): Promise<Article | null> 
     author: f["Author"] ? String(f["Author"]) : null,
     publishedOn: f["Published On"] ? String(f["Published On"]) : null,
     status: f["Status"] ? String(f["Status"]) : null,
+    category: f["Category"] ? String(f["Category"]) : null,
     imageUrls,
   };
 }
@@ -132,6 +133,10 @@ export default async function ArticlePage({
   const article = await getPublishedArticleBySlug(slug);
   if (!article) return notFound();
 
+  const allArticles = await getPublishedArticles().catch(() => []);
+  const related = allArticles
+    .filter((a) => a.slug && a.slug !== article.slug && (!article.category || a.category === article.category))
+    .slice(0, 6);
   const published = formatPublishedDate(article.publishedOn);
   const blocks = parseFullText(article.fullText ?? "");
 
@@ -255,6 +260,21 @@ export default async function ArticlePage({
           })}
         </article>
       </section>
+      {related.length > 0 && (
+        <section style={{ maxWidth: 860, margin: "0 auto", padding: "8px 20px 40px" }}>
+          <h2 style={{ fontSize: 20, fontWeight: 700, color: "#0b0f1a", marginBottom: 14 }}>Keep planning</h2>
+          <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 10 }}>
+            {related.map((a) => (
+              <li key={a.slug}>
+                <a href={`/articles/${a.slug}`} style={{ color: "#0b0f1a", fontWeight: 600, fontSize: 15 }}>{a.name}</a>
+              </li>
+            ))}
+            <li>
+              <a href="/trips" style={{ color: "#0b0f1a", fontWeight: 600, fontSize: 15 }}>The complete 2027 golf trip rankings</a>
+            </li>
+          </ul>
+        </section>
+      )}
       <EmailSignup
         heading="Get the 2027 rankings + booking deadlines."
         subtext="Rankings, costs and the booking windows that sell out first. No spam, unsubscribe anytime."
