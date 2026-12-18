@@ -119,7 +119,7 @@ export default async function CategoryPage({
                   <Link href={href} className={styles.newsImageLink} aria-label={article.name}>
                     <img
                       className={styles.newsImg}
-                      src={`/images/articles/${article.slug}.jpg`}
+                      src={article.heroImageUrl ?? `/images/articles/${article.slug}.jpg`}
                       alt={article.name}
                       loading="lazy"
                     />

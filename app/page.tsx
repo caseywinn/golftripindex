@@ -215,7 +215,7 @@ export default async function HomePage() {
         <div className={styles.cardRow}>
           {articles.map((n) => {
             const href = `/articles/${n.slug}`;
-            const img = `/images/articles/${n.slug}.jpg`;
+            const img = n.heroImageUrl ?? `/images/articles/${n.slug}.jpg`;
 
             return (
               <article
