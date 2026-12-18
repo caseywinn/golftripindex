@@ -256,8 +256,8 @@ export default async function ArticlePage({
         </article>
       </section>
       <EmailSignup
-        heading="Read the next one first."
-        subtext="New stories from GTI, straight to your inbox."
+        heading="Get the 2027 rankings + booking deadlines."
+        subtext="Rankings, costs and the booking windows that sell out first. No spam, unsubscribe anytime."
         buttonText="Sign up"
       />
     </main>
