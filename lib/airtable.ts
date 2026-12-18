@@ -977,12 +977,12 @@ function mapStopCourse(r: Airtable.Record<Airtable.FieldSet>): StopCourseRow {
   };
 }
 
-export async function getPublishedArticles(): Promise<Array<{ slug: string; name: string; publishedOn?: string }>> {
+export async function getPublishedArticles(): Promise<Array<{ slug: string; name: string; publishedOn?: string; category?: string }>> {
   const base = getBase();
   const records = await base(ARTICLES_TABLE)
     .select({
       filterByFormula: `AND({Status}="published", NOT(IS_AFTER({Published On}, TODAY())))`,
-      fields: ["Slug", "Name", "Published On"],
+      fields: ["Slug", "Name", "Published On", "Category"],
       sort: [{ field: "Published On", direction: "desc" }],
       maxRecords: 500,
     })
@@ -992,6 +992,7 @@ export async function getPublishedArticles(): Promise<Array<{ slug: string; name
       slug: asString(r.fields["Slug"]) ?? "",
       name: asString(r.fields["Name"]) ?? "",
       publishedOn: asString(r.fields["Published On"]),
+      category: asString(r.fields["Category"]),
     }))
     .filter((a) => a.slug);
 }
